@@ -19,7 +19,7 @@ function carregarNotes(dades) {
     for (let i = 0; i < dades.length; i++) {
         const nota = dades[i];
         const li = document.createElement('li');
-        li.textContent = `${nota.modulNom} - ${nota.valor}`;
+        li.textContent = `${nota.modulNom} - ${nota.valor} - ${nota.comentari} `;
         llistaNotes.appendChild(li)
     }
 }

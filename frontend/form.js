@@ -19,7 +19,11 @@ form.addEventListener("submit", (enviar) => {
         .then((dades) => {
             localStorage.setItem("token", dades.token);
             localStorage.setItem("usuari", JSON.stringify(dades.usuari));
-            window.location.href = dades.redireccio;
+            if (dades.usuari.rol == "professor") {
+                window.location.href = "avaluacio.html";
+            } else {
+                window.location.href = "notes.html";
+            }
         })
         .catch((error) => {
             console.error("Error en la petició:", error);
